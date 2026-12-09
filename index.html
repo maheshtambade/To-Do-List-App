@@ -3,17 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>To-Do List</title>
+  <title>Day-Wise To-Do List</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="todo-app">
-    <h1>📝 To-Do List</h1>
+    <h1>📝 Day-Wise To-Do List</h1>
+    <p id="monthLabel" class="month-label"></p>
+
     <div class="input-section">
+      <select id="daySelect"></select>
       <input type="text" id="taskInput" placeholder="Enter a new task..." />
       <button onclick="addTask()">Add</button>
     </div>
+
+    <h3>Active Tasks for Selected Day</h3>
     <ul id="taskList"></ul>
+
+    <div class="divider"></div>
+
+    <h3>✅ Completed Tasks (Current Month)</h3>
+    <div class="table-container">
+      <table id="completedTable">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Completed Tasks</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="completedTableBody"></tbody>
+      </table>
+    </div>
   </div>
   
   <script src="script.js"></script>
