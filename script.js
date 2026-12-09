@@ -2,6 +2,10 @@ const now = new Date();
 const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
 const monthName = now.toLocaleString("default", { month: "long" });
 
+// [NEW] Store today's day number (e.g., 9) and short month name (e.g., "Dec") for easy comparison
+const todayDate = now.getDate();
+const shortMonth = now.toLocaleString("default", { month: "short" });
+
 // Load saved tasks or start with an empty list
 let tasks = JSON.parse(localStorage.getItem("monthlyTasks")) || [];
 
@@ -14,8 +18,14 @@ const tableBody = document.getElementById("completedTableBody");
 document.getElementById("monthLabel").textContent = `${monthName} (${daysInMonth} Days)`;
 
 for (let d = 1; d <= daysInMonth; d++) {
-  const isToday = d === now.getDate() ? "selected" : "";
-  daySelect.innerHTML += `<option value="${d}" ${isToday}>Day ${d}</option>`;
+  // [UPDATED] Check if loop day 'd' matches today's actual calendar date
+  const isToday = d === todayDate;
+
+  // [NEW] Add "(Today)" label and short month name if it's today's date (e.g., "Dec 9 (Today)")
+  const dayLabel = isToday ? `${shortMonth} ${d} (Today)` : `Day ${d}`;
+
+  // [UPDATED] Automatically select today's option and display the custom label
+  daySelect.innerHTML += `<option value="${d}" ${isToday ? "selected" : ""}>${dayLabel}</option>`;
 }
 
 // 2. Save and refresh screen
@@ -81,9 +91,15 @@ function showTasks() {
       }
     });
 
+    // [NEW] Check if this table row is today so we can highlight it and label it "(Today)"
+    const isToday = d === todayDate;
+    const rowStyle = isToday ? 'style="background-color: #e8f0fe;"' : "";
+    const rowDayText = isToday ? `Day ${d} (Today)` : `Day ${d}`;
+
+    // [UPDATED] Apply the highlight style and "(Today)" text to today's row in the table
     tableBody.innerHTML += `
-      <tr>
-        <td><strong>Day ${d}</strong></td>
+      <tr ${rowStyle}>
+        <td><strong>${rowDayText}</strong></td>
         <td>${badges || "—"}</td>
         <td>${count} done</td>
       </tr>
