@@ -1,1 +1,1 @@
-This is To do App list App Using HTML CSS AND Javascri
+This is To do App list App Using HTML CSS AND Javascript
